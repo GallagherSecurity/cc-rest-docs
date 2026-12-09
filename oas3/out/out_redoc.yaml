@@ -4468,19 +4468,22 @@ components:
             The issue level of a physical access card.  If two cards have the same number
             but different issue levels, only the one with this issue level will gain access.
 
-            The only credential classes for which an issue level is relevant are `card`, PIV, and
-            PIV-I.  Some other credential classes currently accept and ignore issue levels, but may
-            reject them in a future version.
+            The only classes of credential for which an issue level is relevant are ordinary cards,
+            PIV, and PIV-I (`credentialClass` values `card`, `piv`, and `pivi` respectively).  Some
+            other credential classes currently accept and ignore issue levels, but may reject them
+            in a future version so take this advice to only send them for those three types of
+            credential.
 
-            If you increase it when modifying a card, all cards with lower issue levels will stop
-            working.  That is the whole point of issue levels.
+            If you change a card's issue level, cards with any other value there will stop working
+            as soon as the update makes it to the doors.  That is the whole point of issue levels.
 
             If you leave it blank when creating a credential of class 'card' or PIV-I, Command
-            Centre will use a default of 1.  If you leave it blank when creating a PIV-class
-            credential (not PIV-I) in older versions of Command Centre, it will also use a default
-            value of 1 which is correct if the PIV card's ICI value is also 1, but is incorrect
-            otherwise.  2027's maintenance releases of 9.20 through 9.60 and all releases of 9.70
-            use the ICI value from the FASC-N.
+            Centre will use a default of 1.  If you leave it blank when creating a PIV (not PIV-I)
+            credential in older versions of Command Centre, it will also use a default value of 1
+            which is correct if the PIV card's ICI value is also 1 but is incorrect otherwise.
+            2027's maintenance releases of 9.20 through 9.60 and all releases of 9.70 take the issue
+            level from the ICI value from the FASC-N.  Those versions will also reject creates and
+            updates with an inappropriate issue level (1 for PIV-I, the ICI for PIV).
 
           example: 1
         status:
@@ -18278,6 +18281,9 @@ tags:
       levels.  Sending an issue level other than 1 when creating or modifying one used to fail with
       a generic error, and sending 1 when modifying one was accepted.  9.70 returns a 400 in all of
       these cases.  Creating one with an issue level of 1 is still allowed.
+
+    * Command Centre will pick the correct appropriate value for the issue level on PIV cards, and
+      will reject creates and updates for PIV and PIV-I cards containing an inappropriate value.
 
     ### API changes in 9.60-MR1 (a maintenance release)
 
