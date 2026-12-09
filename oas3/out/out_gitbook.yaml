@@ -90,9 +90,9 @@ x-common-blocks:
     description: |
       A human-readable name of the item's type, suitable for display.
 
-      This string is translated using the installation's language pack, and Gallagher
-      reserves the right to change item type names in new versions, so you should not do
-      anything with this string except show it to a person.
+      This string is translated using the installation's language pack.  Gallagher reserves the
+      right to change translations between versions so you should not do anything with this string
+      except show it to a person.
 
   - &LOCKERCOMMANDS
     type: object
@@ -7039,8 +7039,7 @@ components:
 
         The message and event type in this example indicate an operator attempting to log in with an
         incorrect password, but for the sake of illustration the example also contains references to
-        items that would never appear on such an event.  The card, cardholder, and access zones, for
-        example.
+        items that would never appear on such an event such as a card, cardholder, and access zones.
 
       properties:
         href:
@@ -7257,6 +7256,11 @@ components:
               type: string
               description: The current value of the lastName field of this cardholder.  Added in 8.20.
               example: "Caitlin"
+            "@EmployeeID":
+              type: string
+              description: |
+                The current value of the cardholder's EmployeeID personal data field.  This will
+                only be here when the caller asks for it using `fields=pdf_xxx`.
 
         entryAccessZone:
           description: |
@@ -7489,10 +7493,10 @@ components:
       title: Event detail
       description: |
         [/api/events/{id}](events#get-api-events-id-) returns one of these.  It contains
-        everything from the event summary results, plus some extra fields that are too expensive to
+        everything from the event search results plus some extra fields that are too expensive to
         compute and return for large result sets.
 
-        Like the example in the [summary](models#alarmsummary), this example is forced:  no
+        This example is forced:  no
         actual Command Centre event will contain all of these fields.
 
       allOf:
