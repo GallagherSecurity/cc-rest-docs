@@ -15803,7 +15803,7 @@ paths:
             You PATCHed the URL of a REST Client item, but not _your_ REST Client item.
         "404":
           description: That is not the URL of a REST Client item your operator can see.
-  
+
   /api/items/types:
     get:
       tags:
@@ -18267,6 +18267,11 @@ tags:
     * Potentially breaking change:  the API route that returns a cardholder's value of a string PDF
       as its payload used to send a zero-length body if the cardholder did not have a value for the
       PDF, but now returns a 404, as it does for missing PDFs of other types.
+
+    * Potentially breaking change:  Universal Credentials (`profileCredential` credential class) do not use issue
+      levels.  Sending an issue level other than 1 when creating or modifying one used to fail with
+      a generic error, and sending 1 when modifying one was accepted.  9.70 returns a 400 in all of
+      these cases.  Creating one with an issue level of 1 is still allowed.
 
     ### API changes in 9.60-MR1 (a maintenance release)
 
