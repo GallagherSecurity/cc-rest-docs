@@ -10133,9 +10133,9 @@ info:
 
     ## Versions
 
-    The body of this document clearly indicates when recent features arrived in the API so that
-    readers with older versions of Command Centre know not to expect them.  There is also a
-    [changelog](#tag/Changelog).
+    Each tag, operation, and schema in this document clearly indicates when their features arrived
+    in the API so that readers with older versions of Command Centre know not to expect them.  There
+    is also a [changelog](#tag/Changelog) in the main navigation, before the first operation tag.
 
     ## API authentication
 
@@ -18281,6 +18281,12 @@ tags:
       levels.  Sending an issue level other than 1 when creating or modifying one used to fail with
       a generic error, and sending 1 when modifying one was accepted.  9.70 returns a 400 in all of
       these cases.  Creating one with an issue level of 1 is still allowed.
+
+    * Potentially breaking change:  API routes that accept the `fields` query parameter are more
+      strict about its value.  9.60 happily ignored values it could not parse or were blank.  9.70
+      will reject your GET with a 4xx if the `fields` parameter contains anything field that is not
+      alphanumeric plus underscores.  Level- and field-separators `.` and `,` are accepted, of
+      course, but a blank field `,,` is not.
 
     * Command Centre will pick the correct appropriate value for the issue level on PIV cards, and
       will reject creates and updates for PIV and PIV-I cards containing an inappropriate value.
